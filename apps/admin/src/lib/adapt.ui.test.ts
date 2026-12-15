@@ -82,9 +82,12 @@ const pomohut = adaptProduct({
 assert(pomohut.status === '新产品', 'active products labeled 新产品')
 assert(pomohut.url === 'https://pomohut.com/', 'external url preserved')
 assert(
-  pomohut.desc === '免费的陪伴式番茄钟，适合 Study With Me 和 Work With Me，带温馨专注场景和可选音乐。',
-  'exact PomoHut summary'
+  pomohut.tagline ===
+    '免费的陪伴式番茄钟，适合 Study With Me 和 Work With Me，带温馨专注场景和可选音乐。',
+  'exact PomoHut summary as tagline'
 )
-assert(!/AI 场景|音乐生成/.test(pomohut.desc), 'no unreleased AI claims')
+assert(pomohut.desc === '', 'desc left empty so list does not duplicate summary')
+assert(!pomohut.cover_src, 'no cover when cover_image is null')
+assert(!/AI 场景|音乐生成/.test(pomohut.tagline), 'no unreleased AI claims')
 
 console.log('adapt.ui.test.ts: ok')

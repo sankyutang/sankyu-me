@@ -235,12 +235,26 @@ function PaperSystemMock({ accent }: { accent: string }) {
 /* ===== ProductMock dispatcher ===== */
 export function ProductMock({ product }: { product: Product }) {
   const accent = product.color
+  if (product.cover_src) {
+    return <Cover src={product.cover_src} color={accent} kicker={product.status} seed={product.id} aspect="4/3" />
+  }
   if (product.id === 'product-soloboard') return <SoloBoardMock accent={accent} />
   if (product.id === 'product-letterbox') return <LetterboxMock accent={accent} />
   if (product.id === 'product-papersystem') return <PaperSystemMock accent={accent} />
   if (product.id === 'product-paperdesk') return <PaperDeskMock accent={accent} />
   if (product.id === 'product-mokuji') return <MokujiMock accent={accent} />
-  return <Cover glyph={product.name_en[0]} color={product.color} kicker={product.status} seed={product.id} aspect="4/3" />
+  return null
+}
+
+function hasProductVisual(product: Product) {
+  if (product.cover_src) return true
+  return (
+    product.id === 'product-soloboard' ||
+    product.id === 'product-letterbox' ||
+    product.id === 'product-papersystem' ||
+    product.id === 'product-paperdesk' ||
+    product.id === 'product-mokuji'
+  )
 }
 
 function statusColorOf(status: string) {
@@ -256,6 +270,11 @@ export function ProductFeature({ product, index = 0, total }: { product: Product
   const statusColor = statusColorOf(product.status)
   const number = String(index + 1).padStart(2, '0')
   const totalStr = total ? ' / ' + String(total).padStart(2, '0') : ''
+  const showVisual = hasProductVisual(product)
+  const summary = (product.tagline || '').trim()
+  const extraDesc = (product.desc || '').trim()
+  const showExtraDesc = Boolean(extraDesc) && extraDesc !== summary
+  const year = (product.year || '').trim()
 
   const metrics: ProductMetric[] = (
     product.metrics && product.metrics.length > 0
@@ -268,34 +287,47 @@ export function ProductFeature({ product, index = 0, total }: { product: Product
   ).filter((m) => typeof m.value === 'string' && m.value.trim() !== '')
 
   return (
-    <article className="reveal grid md:grid-cols-12 gap-8 md:gap-12 items-center py-12 md:py-16">
-      <div className={'md:col-span-6 lg:col-span-7 ' + (flip ? 'md:order-2' : 'md:order-1')}>
-        <div className="relative" style={{ maxWidth: 600 }}>
-          <div className="absolute inset-0 pointer-events-none" style={{ transform: 'translate(8px, 10px)', border: '1px solid var(--ink-300)', background: 'transparent', zIndex: 0 }}></div>
-          <div className="relative" style={{ zIndex: 1 }}>
-            <ProductMock product={product} />
+    <article
+      className={
+        'reveal py-12 md:py-16 ' +
+        (showVisual ? 'grid md:grid-cols-12 gap-8 md:gap-12 items-center' : 'max-w-3xl')
+      }
+    >
+      {showVisual ? (
+        <div className={'md:col-span-6 lg:col-span-7 ' + (flip ? 'md:order-2' : 'md:order-1')}>
+          <div className="relative" style={{ maxWidth: 600 }}>
+            <div className="absolute inset-0 pointer-events-none" style={{ transform: 'translate(8px, 10px)', border: '1px solid var(--ink-300)', background: 'transparent', zIndex: 0 }}></div>
+            <div className="relative" style={{ zIndex: 1 }}>
+              <ProductMock product={product} />
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
 
-      <div className={'md:col-span-6 lg:col-span-5 min-w-0 ' + (flip ? 'md:order-1' : 'md:order-2')}>
-        <div className="flex items-baseline gap-4 mb-3">
+      <div className={(showVisual ? 'md:col-span-6 lg:col-span-5 ' + (flip ? 'md:order-1' : 'md:order-2') : '') + ' min-w-0'}>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mb-3">
           <span className="num-stamp" style={{ fontSize: 28, color: product.color, lineHeight: 1 }}>
             {number}<span style={{ color: 'var(--ink-300)', fontSize: 16 }}>{totalStr}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 text-[11px] px-2 py-0.5" style={{ fontFamily: 'var(--font-mono)', color: statusColor, border: '1px solid ' + statusColor, borderRadius: 999 }}>
             <Icon.dot style={{ color: statusColor }} /> {product.status}
           </span>
-          <span className="text-[11px]" style={{ color: 'var(--ink-500)', fontFamily: 'var(--font-mono)' }}>EST. {product.year}</span>
+          {year ? (
+            <span className="text-[11px]" style={{ color: 'var(--ink-500)', fontFamily: 'var(--font-mono)' }}>EST. {year}</span>
+          ) : null}
         </div>
 
         <h3 className="font-display leading-[1.02] tracking-tight mb-2" style={{ color: 'var(--ink-900)', fontSize: 'clamp(34px, 4.2vw, 48px)' }}>
           {product.name_en}
         </h3>
 
-        <p className="font-wenkai mb-5" style={{ color: product.color, fontSize: 19, lineHeight: 1.45 }}>{product.tagline}</p>
+        {summary ? (
+          <p className="font-wenkai mb-5" style={{ color: product.color, fontSize: 19, lineHeight: 1.45 }}>{summary}</p>
+        ) : null}
 
-        <p className="text-[15px] md:text-[16px] mb-6" style={{ color: 'var(--ink-700)', lineHeight: 1.8 }}>{product.desc}</p>
+        {showExtraDesc ? (
+          <p className="text-[15px] md:text-[16px] mb-6" style={{ color: 'var(--ink-700)', lineHeight: 1.8 }}>{extraDesc}</p>
+        ) : null}
 
         {product.features && product.features.length > 0 && (
           <ul className="mb-7 space-y-3">
@@ -337,10 +369,6 @@ export function ProductFeature({ product, index = 0, total }: { product: Product
           ) : (
             <span className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px]" style={{ background: 'var(--paper-300)', color: 'var(--ink-500)' }}>已下线</span>
           )}
-
-          <a href={productHref(product.id)} className="hand-underline text-[13px] inline-flex items-center gap-1.5" style={{ color: 'var(--ink-700)' }}>
-            完整介绍 <Icon.arrow />
-          </a>
 
           <div className="ml-auto flex flex-wrap gap-1.5">
             {product.stack.map((s) => (

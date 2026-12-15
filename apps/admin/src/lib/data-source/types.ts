@@ -63,6 +63,7 @@ export interface Product {
   desc: string
   stack: string[]
   color: string
+  cover_src?: string
   story_title?: string
   story_lede?: string
   features?: ProductFeatureItem[]

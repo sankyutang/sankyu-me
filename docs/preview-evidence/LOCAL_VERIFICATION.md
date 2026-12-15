@@ -11,7 +11,7 @@ Date: 2026-11-22. Environment: local Wrangler / Astro only. No production D1/R2/
 ## Pages (same render path)
 
 - Home title: `三桥 · 一人公司 / 独立开发者 / FDE`; description non-empty; aligned with About positioning
-- Products: no `$10,600` / `3 件` fake stats; empty state is neutral「暂无公开产品。」 when D1 has no products. With `fixtures/local-pomohut-product.sql`, list shows PomoHut as「新产品」linking to `https://pomohut.com/` (crawlable `<a>`, no `nofollow`). Unreleased AI scene/music generation must not appear in copy.
+- Products: no `$10,600` / `3 件` fake stats; empty state is neutral「暂无公开产品。」 when D1 has no products. With `fixtures/local-pomohut-product.sql`, list shows PomoHut as「新产品」linking to `https://pomohut.com/` (crawlable `<a>`, no `nofollow`); summary appears once; no「完整介绍」/detail page; no empty EST.; no glyph cover when cover_image is null. Sitemap indexes `/products` only (not `/products/{slug}`). Unreleased AI scene/music generation must not appear in copy. Header avatar `/images/avatar.png` is served from R2 in production; local admin may 404 it without that asset.
 - About: approved timeline/meta retained (三桥 / Guangzhou / OPC / FDE)
 - Footer subscribe: natural CTA + privacy (email only for operator-sent updates; no auto marketing); no invented deletion-request workflow
 
