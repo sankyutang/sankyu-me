@@ -94,9 +94,9 @@ export const SCHEMAS: Record<Collection, CollectionSchema> = {
       {
         key: 'status', label: '状态', type: 'select', defaultValue: 'active',
         options: [
-          { label: 'Active', value: 'active' },
-          { label: 'Coming Soon', value: 'coming-soon' },
-          { label: 'Archived', value: 'archived' },
+          { label: '新产品', value: 'active' },
+          { label: '即将推出', value: 'coming-soon' },
+          { label: '已下线', value: 'archived' },
         ],
       },
       {

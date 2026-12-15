@@ -244,7 +244,10 @@ export function ProductMock({ product }: { product: Product }) {
 }
 
 function statusColorOf(status: string) {
-  return status === 'Live' ? '#3a6b46' : status === 'Beta' ? '#c8553d' : status === 'OSS' ? '#1e3a5f' : '#7d6a52'
+  if (status === '新产品' || status === 'Live') return '#3a6b46'
+  if (status === '即将推出' || status === 'Beta') return '#c8553d'
+  if (status === 'OSS') return '#1e3a5f'
+  return '#7d6a52'
 }
 
 /* ===== ProductFeature — full-width spotlight row ===== */
@@ -366,7 +369,7 @@ export function FeatureCard({ feature, index, color }: { feature: { title: strin
 /* ===== PricingCard (detail) ===== */
 export function PricingCard({ product }: { product: Product }) {
   const isOSS = product.status === 'OSS'
-  const isSunset = product.status === 'Sunset'
+  const isSunset = product.status === '已下线' || product.status === 'Sunset'
 
   if (isOSS) {
     return (

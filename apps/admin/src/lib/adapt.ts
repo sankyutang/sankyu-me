@@ -77,9 +77,9 @@ export function socialIdFromPlatform(platform: string): string {
 }
 
 const PRODUCT_STATUS_MAP: Record<string, string> = {
-  active: 'Live',
-  'coming-soon': 'Beta',
-  archived: 'Sunset',
+  active: '新产品',
+  'coming-soon': '即将推出',
+  archived: '已下线',
 }
 
 export function adaptPost(r: PostRowH, assetBase?: string): Post {
