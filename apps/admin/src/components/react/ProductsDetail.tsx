@@ -6,7 +6,13 @@ import type { Product, ProductMetric } from '@/lib/data-source/types'
 
 export default function ProductsDetail({ product: p, others }: { product: Product; others: Product[] }) {
   const statusColor =
-    p.status === 'Live' ? '#3a6b46' : p.status === 'Beta' ? '#c8553d' : p.status === 'OSS' ? '#1e3a5f' : '#7d6a52'
+    p.status === '新产品' || p.status === 'Live'
+      ? '#3a6b46'
+      : p.status === '即将推出' || p.status === 'Beta'
+        ? '#c8553d'
+        : p.status === 'OSS'
+          ? '#1e3a5f'
+          : '#7d6a52'
 
   const metrics: ProductMetric[] = (
     p.metrics && p.metrics.length > 0

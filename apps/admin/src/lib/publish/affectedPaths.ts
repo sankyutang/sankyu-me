@@ -28,7 +28,11 @@ export function planPaths(
   render.add(listKey)
   render.add('index.html')
 
-  if (op === 'upsert') {
+  // Products are list + external URL only: never publish /products/{slug}/.
+  // Always remove a stale detail object if one exists from an older publish.
+  if (collection === 'products') {
+    remove.add(detailKey)
+  } else if (op === 'upsert') {
     render.add(detailKey)
   } else {
     remove.add(detailKey)
@@ -97,9 +101,10 @@ export function planFullSite(slugs: {
     'pages/index.html',
   ]
   for (const s of slugs.posts) render.push(`posts/${s}/index.html`)
-  for (const s of slugs.products) render.push(`products/${s}/index.html`)
   for (const s of slugs.podcasts) render.push(`media/podcasts/${s}/index.html`)
   for (const s of slugs.videos) render.push(`media/videos/${s}/index.html`)
   for (const s of slugs.pages) render.push(`pages/${s}/index.html`)
-  return { render, remove: [] }
+  // Drop any previously published product detail pages; public products are list-only.
+  const remove = slugs.products.map((s) => `products/${s}/index.html`)
+  return { render, remove }
 }

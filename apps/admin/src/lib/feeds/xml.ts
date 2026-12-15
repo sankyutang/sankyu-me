@@ -108,7 +108,8 @@ export function collectSitemapUrls(opts: {
     { loc: `${base}/about` },
   ]
   for (const p of opts.posts) urls.push({ loc: `${base}/posts/${p.slug}`, lastmod: p.updated_at })
-  for (const p of opts.products) urls.push({ loc: `${base}/products/${p.slug}`, lastmod: p.updated_at })
+  // Product detail URLs are not public; only the /products list is indexed.
+  void opts.products
   for (const p of opts.podcasts) {
     urls.push({ loc: `${base}/media/podcasts/${p.slug}`, lastmod: p.updated_at })
   }

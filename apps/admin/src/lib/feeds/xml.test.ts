@@ -55,7 +55,7 @@ describe('buildSitemapXml', () => {
     const urls = collectSitemapUrls({
       siteUrl: 'https://sankyu.me',
       posts: [{ slug: 'a', updated_at: '2026-01-02T00:00:00.000Z' }],
-      products: [],
+      products: [{ slug: 'pomohut', updated_at: '2026-12-15T00:00:00.000Z' }],
       podcasts: [],
       videos: [],
       pages: [],
@@ -64,8 +64,10 @@ describe('buildSitemapXml', () => {
     assertCleanXml(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/, '</urlset>')
     assert.match(xml, /<loc>https:\/\/sankyu\.me\/<\/loc>/)
     assert.match(xml, /<loc>https:\/\/sankyu\.me\/posts\/a<\/loc>/)
+    assert.match(xml, /<loc>https:\/\/sankyu\.me\/products<\/loc>/)
     assert.match(xml, /<loc>https:\/\/sankyu\.me\/about<\/loc>/)
     assert.match(xml, /<lastmod>2026-01-02T00:00:00\.000Z<\/lastmod>/)
+    assert.doesNotMatch(xml, /\/products\/pomohut/)
   })
 })
 

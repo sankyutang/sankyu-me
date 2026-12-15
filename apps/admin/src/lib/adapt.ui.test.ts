@@ -2,8 +2,8 @@
  * Lightweight UI-contract checks for editorial redesign.
  * Run: npx tsx apps/admin/src/lib/adapt.ui.test.ts
  */
-import { adaptProfile, adaptSocial, adaptPost } from './adapt'
-import type { SiteSettings } from './db/types'
+import { adaptProfile, adaptSocial, adaptPost, adaptProduct } from './adapt'
+import type { Product as ProductRow, SiteSettings } from './db/types'
 
 function assert(cond: unknown, msg: string) {
   if (!cond) throw new Error(msg)
@@ -54,5 +54,40 @@ const post = adaptPost(
 )
 assert(post.tag === 'AI', 'post tag from category')
 assert(!/PomoHut|番茄钟/.test(JSON.stringify(post)), 'no unpublished product leakage')
+
+const pomohut = adaptProduct({
+  id: 1,
+  slug: 'pomohut',
+  name: 'PomoHut',
+  summary: '免费的陪伴式番茄钟，适合 Study With Me 和 Work With Me，带温馨专注场景和可选音乐。',
+  cover_image: null,
+  status: 'active',
+  product_type: 'software',
+  price_text: '免费',
+  external_url: 'https://pomohut.com/',
+  cta_text: '访问产品',
+  featured: 1,
+  tags: [],
+  highlights: [],
+  audience: [],
+  faq: [],
+  related_posts: [],
+  seo_title: 'PomoHut',
+  seo_description: null,
+  og_image: null,
+  content_markdoc: '',
+  created_at: '',
+  updated_at: '',
+} as ProductRow)
+assert(pomohut.status === '新产品', 'active products labeled 新产品')
+assert(pomohut.url === 'https://pomohut.com/', 'external url preserved')
+assert(
+  pomohut.tagline ===
+    '免费的陪伴式番茄钟，适合 Study With Me 和 Work With Me，带温馨专注场景和可选音乐。',
+  'exact PomoHut summary as tagline'
+)
+assert(pomohut.desc === '', 'desc left empty so list does not duplicate summary')
+assert(!pomohut.cover_src, 'no cover when cover_image is null')
+assert(!/AI 场景|音乐生成/.test(pomohut.tagline), 'no unreleased AI claims')
 
 console.log('adapt.ui.test.ts: ok')

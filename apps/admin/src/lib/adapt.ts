@@ -77,9 +77,9 @@ export function socialIdFromPlatform(platform: string): string {
 }
 
 const PRODUCT_STATUS_MAP: Record<string, string> = {
-  active: 'Live',
-  'coming-soon': 'Beta',
-  archived: 'Sunset',
+  active: '新产品',
+  'coming-soon': '即将推出',
+  archived: '已下线',
 }
 
 export function adaptPost(r: PostRowH, assetBase?: string): Post {
@@ -99,11 +99,13 @@ export function adaptPost(r: PostRowH, assetBase?: string): Post {
 }
 
 export function adaptProduct(r: ProductRowH, assetBase?: string): Product {
+  const summary = r.summary || ''
   return {
     id: r.slug,
     name_zh: r.name,
     name_en: r.name,
-    tagline: r.summary || '',
+    // Summary is the public one-liner; keep desc empty so the list does not repeat it.
+    tagline: summary,
     status: PRODUCT_STATUS_MAP[r.status] || 'Live',
     year: '',
     mrr: '',
@@ -111,9 +113,10 @@ export function adaptProduct(r: ProductRowH, assetBase?: string): Product {
     users: '',
     price: r.price_text || '',
     url: r.external_url || '#',
-    desc: r.summary || '',
+    desc: '',
     stack: r.tags || [],
     color: FALLBACK_COLOR,
+    cover_src: assetUrl(assetBase, r.cover_image),
     features: (r.highlights || []).map((h) => ({ title: h.title, desc: h.description })),
   }
 }
